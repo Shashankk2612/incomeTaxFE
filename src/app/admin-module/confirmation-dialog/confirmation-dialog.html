@@ -1,0 +1,13 @@
+<div class="dialog-overlay">
+  <div class="dialog-card animate-scale">
+    <h3>Confirmation</h3>
+    <p class="sub">@if(message) { {{ message }} }</p>
+
+    <div class="dialog-buttons">
+      <button type="button" class="btn-cancel" (click)="onNo()">No</button>
+      <button type="button" class="btn-save" (click)="onYes()">Yes</button>
+    </div>
+
+    <span class="close-btn" (click)="onNo()">&times;</span>
+  </div>
+</div>

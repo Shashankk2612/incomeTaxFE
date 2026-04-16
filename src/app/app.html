@@ -1,0 +1,9 @@
+<navbar></navbar>
+@if(loader.loading$ | async) {
+<div class="global-loader">
+  <div class="spinner"></div>
+</div>
+}
+
+<router-outlet />
+<app-footer></app-footer>

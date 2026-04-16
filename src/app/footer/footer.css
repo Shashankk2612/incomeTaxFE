@@ -1,0 +1,131 @@
+#footer,
+#footer * {
+  box-shadow: none !important;
+}
+
+#footer {
+  background: #f4f6f8 !important;
+  color: #333 !important;
+  border-top: 1px solid #ddd !important;
+}
+
+#footer .sitename {
+  color: #5fcf80 !important;
+  font-weight: 500 !important;
+}
+
+#footer h4 {
+  color: #222 !important;
+  font-weight: 600 !important;
+}
+
+#footer a {
+  color: #555 !important;
+  text-decoration: none !important;
+  transition: color 0.25s ease !important;
+}
+
+#footer a:hover {
+  color: #5fcf80 !important;
+}
+
+#footer .social-links a {
+  background: #e9ecef !important;
+  color: #555 !important;
+}
+
+#footer .social-links a:hover {
+  background: #5fcf80 !important;
+  color: #fff !important;
+}
+
+#footer .newsletter-form {
+  border: 1px solid #ccc !important;
+}
+
+#footer .newsletter-form input[type="submit"] {
+  background: #5fcf80 !important;
+  color: #fff !important;
+}
+
+ #footer { 
+  background: #f4f6f8 !important;
+}
+
+#footer {
+  background: #f4f6f8 !important;
+  width: 100%;
+}
+
+#footer .footer-top {
+  background: transparent !important;
+  padding: 60px 0;
+}
+
+#footer {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* spacing */
+#footer .footer-top {
+  padding: 70px 0;
+}
+
+/* columns spacing */
+#footer .footer-about,
+#footer .footer-links,
+#footer .footer-newsletter {
+  padding-right: 20px;
+}
+
+/* logo */
+#footer .sitename {
+  font-size: 26px;
+  letter-spacing: 0.5px;
+}
+
+#footer p,
+#footer li a {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+#footer h4 {
+  font-size: 15px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+#footer .footer-links ul li {
+  margin-bottom: 8px;
+}
+
+#footer .footer-newsletter p {
+  max-width: 90%;
+}
+#footer ul {
+  list-style: none !important;
+  padding-left: 0 !important;
+  margin: 0 !important;
+}
+
+#footer {
+  font-family: "Poppins", "Segoe UI", Roboto, Arial, sans-serif !important;
+}
+
+.social-icons {
+  margin-left: 10px;
+}
+
+.social-icon {
+  margin-right: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.social-icon:hover {
+  transform: scale(1.15);
+}

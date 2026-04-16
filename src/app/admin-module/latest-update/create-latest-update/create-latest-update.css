@@ -1,0 +1,134 @@
+.latest-layout {
+  display: flex;
+  gap: 20px;
+  padding: 20px;
+}
+
+.editor-panel {
+  width: 55%;
+  background: #fff;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+}
+
+.preview-panel {
+  width: 45%;
+  background: #f9fafb;
+  border: 1px dashed #16a34a;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.preview-panel h4 {
+  margin-bottom: 12px;
+  color: #16a34a;
+}
+
+.preview-card {
+  background: #fff;
+  padding: 18px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+}
+
+.preview-card h2 {
+  margin-top: 0;
+  color: #111827;
+}
+
+.preview-body {
+  color: #374151;
+  font-size: 15px;
+}
+
+.name-wrapper {
+  margin-bottom: 18px;
+}
+
+.fade-box {
+  background: #f3f4f6;
+  border: 1px dashed #d1d5db;
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  color: #6b7280;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.fade-box:hover {
+  background: #ecfdf5;
+  border-color: #16a34a;
+}
+
+.name-input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.name-input:focus {
+  outline: none;
+  border-color: #16a34a;
+}
+
+.desc-box {
+  margin-top: 12px;
+}
+
+.save-wrap {
+  text-align: right;
+  margin-top: 16px;
+}
+
+.btn-save {
+  background: #16a34a;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-save:hover {
+  background: #15803d;
+}
+
+.btn-save:disabled {
+  background: #a7f3d0;
+  cursor: not-allowed;
+}
+
+.title-row-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.styled-dropdown {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #d0d5dd;
+    background: #ffffff;
+    font-size: 14px;
+    font-weight: 500;
+    color: #344054;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.styled-dropdown:hover {
+    border-color: #6366f1;
+}
+
+.styled-dropdown:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}

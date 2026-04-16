@@ -1,0 +1,57 @@
+<div class="dialog-overlay">
+    <div class="dialog-card animate-scale">
+        <h3>{{isEdit ? 'Update' : 'Add'}}Old Rebate</h3>
+
+        <form [formGroup]="form" (ngSubmit)="onSave()">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input id="name" type="text" formControlName="name" placeholder="Enter Rebate Name">
+                @if(f['name'].touched && f['name'].invalid) {
+                <div class="error">
+                    @if(f['name'].errors?.['required']) {
+                    <span>Name is required</span>
+                    }
+                    @if(f['name'].errors?.['minlength']) {
+                    <span>Minimum 3 characters</span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="form-group">
+                <label for="amount">Amount</label>
+                <input id="amount" type="number" formControlName="amount" placeholder="Enter Amount">
+                @if(f['amount'].touched && f['amount'].invalid) {
+                <div class="error">
+                    @if(f['amount'].errors?.['required']) {
+                    <span>Amount is required</span>
+                    }
+                    @if(f['amount'].errors?.['min']) {
+                    <span>Amount must be positive</span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="form-group">
+                <label for="percentage">Upto</label>
+                <input id="percentage" type="number" formControlName="upto" placeholder="Enter Upto">
+                @if(f['upto'].touched && f['upto'].invalid) {
+                <div class="error">
+                    @if(f['upto'].errors?.['required']){
+                    <span>Upto is required</span>
+                    }
+                    @if(f['upto'].errors?.['min'] || f['upto'].errors?.['max']) {
+                    <span>
+                        Must be between 0 and 100
+                    </span>
+                    }
+                </div>
+                }
+            </div>
+            <div class="dialog-buttons">
+                <button type="button" class="btn-cancel" (click)="onClose()">Cancel</button>
+                <button type="submit" class="btn-save" [disabled]="form.invalid">Save</button>
+            </div>
+        </form>
+        <span class="close-btn" (click)="onClose()">&times;</span>
+    </div>
+</div>

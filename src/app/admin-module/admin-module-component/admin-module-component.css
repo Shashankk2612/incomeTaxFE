@@ -1,0 +1,15 @@
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #f9fafb; /* very light grey */
+  border-top: 1px solid #e5e7eb;
+}
+
+.content-area {
+  flex: 1;
+  padding: 25px;
+  overflow-y: auto;
+  border-left: 1px solid #e5e7eb; /* light grey line separating left & right */
+  background: #ffffff; /* white content background */
+  border-radius: 0 8px 8px 0;
+}

@@ -1,0 +1,36 @@
+<div class="admin-table-wrapper">
+    <div class="table-header">
+        <button class="btn-create" routerLink="create">+ Create New Latest Update</button>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(item of latestUpdateList; track item.id){
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{item.type}}</td>
+                <td [innerHTML]="sanitize(item.description)"></td>
+                <td class="actions">
+                    <span class="action-btn" routerLink="{{'update/'+item.id}}" [innerHTML]="actionIcons.edit"></span>
+                    <span class="action-btn" (click)="askDeleteConfirmation(item)"
+                        [innerHTML]="actionIcons.delete"></span>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@if(showConfirmDialog){
+<app-confirmation-dialog [message]="confirmMessage" (confirm)="onConfirm($event)">
+</app-confirmation-dialog>
+}

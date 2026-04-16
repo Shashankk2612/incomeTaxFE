@@ -1,0 +1,101 @@
+<header id="header" class="header d-flex align-items-center sticky-top" [class.sticky-active]="isSticky">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+
+        <a routerLink="/home" class="logo align-items-center me-auto">
+            <h1 class="sitename">Sumit Sharma </h1>
+            <div class="text-center">
+                <span>Chartered Accountant</span>
+            </div>
+        </a>
+
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li id="home-link"><a routerLink="/home" class="active">Home<br></a></li>
+                <li id="about-link"><a routerLink="/about">About</a></li>
+                <li id="about-link"><a routerLink="/tax">Tax Tools</a></li>
+                <li id="course-link"><a routerLink="/course">Training Material</a></li>
+                <li id="contact-link"><a routerLink="/contact">Contact</a></li>
+
+                @if(isLoggedIn) {
+                <li id="admin-link"><a routerLink="/admin/cess">Admin Panel</a></li>
+                <li class="login-btn">
+                    <button class="btn-login" (click)="showLogout = true">Logout</button>
+                </li>
+
+                } @else {
+                <li class="login-btn">
+                    <button class="btn-login" (click)="openLogin()">Login</button>
+                </li>
+                }
+
+            </ul>
+            <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+        </nav>
+    </div>
+</header>
+
+@if(showLogin) {
+<div class="login-overlay">
+    <div class="login-modal animate-scale">
+
+        <span class="close-btn" (click)="closeLogin()">&times;</span>
+
+        <h3>Welcome Back</h3>
+        <p class="sub">Login to your CA & Finance dashboard</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+            <input type="email" placeholder="Email" formControlName="email">
+            @if(loginForm.get('email')?.touched && loginForm.get('email')?.invalid) {
+            <small class="error">
+                Valid email is required
+            </small>
+
+            }
+
+            <input type="password" placeholder="Password" formControlName="password">
+            @if(loginForm.get('password')?.touched && loginForm.get('password')?.invalid) {
+            <small class="error">
+                Password is required
+            </small>
+            }
+
+
+            @if(apiError) {
+            <small class="error text-center">{{ apiError }}</small>
+
+            }
+
+            <button type="submit" class="login-submit" [disabled]="loading">
+                @if(!loading) {
+                <span>Login</span>
+                }
+                @if(loading) {
+                <span class="spinner"></span>
+                }
+            </button>
+
+        </form>
+    </div>
+</div>
+}
+
+@if(showLogout) {
+<div class="login-overlay">
+  <div class="login-modal animate-scale">
+    
+    <span class="close-btn" (click)="showLogout = false">&times;</span>
+
+    <div class="logout-icon">⚠️</div>
+
+    <h3>Confirm Logout</h3>
+    <p class="sub">You will be signed out from your account.</p>
+
+    <div class="btn-group">
+      <button class="btn cancel" (click)="showLogout = false">Cancel</button>
+      <button class="btn danger" (click)="logout()">Yes, Logout</button>
+    </div>
+
+  </div>
+</div>
+}

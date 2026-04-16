@@ -1,0 +1,46 @@
+<div class="admin-table-wrapper">
+
+    <div class="table-header">
+        <button class="btn-create" (click)="openCreate()">+ Create New Surchage</button>
+    </div>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Percentage</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for(item of surchargeList; track item.id){
+            <tr>
+                <td>{{ item.id }}</td>
+                <td>{{ item.name }}</td>
+                <td>{{ item.amount | currency:'INR':'symbol':'1.0-0' }}</td>
+                <td>
+                    <span class="badge-percentage">{{ item.percentage }}%</span>
+                </td>
+                <td class="actions">
+                    <span class="action-btn" (click)="openEdit(item)" [innerHTML]="actionIcons.edit"></span>
+                    <span class="action-btn" (click)="askDeleteConfirmation(item)"
+                        [innerHTML]="actionIcons.delete"></span>
+                </td>
+            </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+@if(showEditDialog) {
+<app-create-surcharge [data]="selectedItem" [isEdit]="isEditMode" (close)="showEditDialog=false"
+    (save)="saveCess($event)">
+</app-create-surcharge>
+}
+
+@if(showConfirmDialog){
+<app-confirmation-dialog [message]="confirmMessage" (confirm)="onConfirm($event)">
+</app-confirmation-dialog>
+}

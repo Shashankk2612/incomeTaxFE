@@ -1,0 +1,78 @@
+.editor-wrapper {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid #eee;
+  background: #f9f9f9;
+}
+
+button, select {
+  border: 1px solid #ccc;
+  background: #fff;
+  padding: 4px 8px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+button:hover {
+  background: #22c55e;
+  color: #fff;
+}
+
+.editor-area {
+  min-height: 200px;
+  padding: 12px;
+  outline: none;
+}
+
+.popup-wrap {
+  position: relative;
+}
+
+.popup-box {
+  position: absolute;
+  top: 35px;
+  background: #fff;
+  border: 1px solid #ddd;
+  padding: 6px;
+  display: flex;
+  gap: 6px;
+  border-radius: 6px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.c, .h {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+
+.red{background:red} .green{background:green}
+.blue{background:blue} .black{background:black}
+
+.y{background:yellow} .g{background:lightgreen} .b{background:lightblue}
+
+.emoji span { cursor:pointer;font-size:18px }
+
+.link-box input {
+  width: 150px;
+  padding: 4px;
+}
+
+.color-btn, .hl-btn {
+  position: relative;
+  font-weight: bold;
+}
+
+.bar {
+  display: block;
+  height: 3px;
+  margin-top: 2px;
+  border-radius: 2px;
+}

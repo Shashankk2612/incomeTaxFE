@@ -1,0 +1,108 @@
+<div class="tax-calculator-page">
+
+  <div class="calculator-header">
+    <h1>Income Tax Calculator</h1>
+    <p>
+      Compare your tax liability under Old and New Tax Regime instantly.
+    </p>
+  </div>
+
+  <div class="calculator-card">
+
+    <div class="form-group">
+      <label>
+        Total Taxable Income (New Tax Regime)
+
+        <span class="tooltip-wrapper">
+          <span class="info-icon">i</span>
+          <span class="tooltip-box">
+            Please enter after reducing eligible allowances under both tax regimes
+            such as Section 80CCD(2), 80JJAA, standard deduction u/s 16 and 57 etc.,
+            as applicable.
+          </span>
+        </span>
+
+      </label>
+
+      <input type="number" [(ngModel)]="formData.totalIncome" placeholder="Enter total taxable income" />
+    </div>
+
+    <div class="form-group">
+      <label>
+        Allowances/Exemptions allowed only under Old Tax Regime
+        <span class="tooltip-wrapper">
+          <span class="info-icon">i</span>
+          <span class="tooltip-box">
+            Such as 10(5), 10(13A), etc.
+          </span>
+        </span>
+      </label>
+
+      <input type="number" [(ngModel)]="formData.oldAllowances" placeholder="Enter old regime exemptions" />
+    </div>
+
+    <div class="form-group">
+      <label>
+        VIA Deductions allowed only under Old Tax Regime
+        <span class="tooltip-wrapper">
+          <span class="info-icon">i</span>
+          <span class="tooltip-box">
+            Such as 80D, 80C, 32(1)(iia), 35AD, 33AB, etc.,
+            as applicable.
+          </span>
+        </span>
+      </label>
+
+      <input type="number" [(ngModel)]="formData.viaDeductions" placeholder="Enter VIA deductions" />
+    </div>
+
+    <button class="calculate-btn" (click)="calculateTax()" [disabled]="loading">
+      @if (!loading) {
+      Calculate Tax
+      } @else {
+      <span class="spinner"></span> Calculating...
+      }
+    </button>
+
+  </div>
+
+  @if (showResult) {
+  <div class="result-section" #resultSection>
+
+    <h2>Tax Comparison</h2>
+
+    <div class="result-cards">
+
+      <div class="result-card old" [class.highlight]="result.oldTax < result.newTax">
+
+        <h3>Old Regime Tax</h3>
+        <p>₹ {{ animatedOldTax | number:'1.0-0' }}</p>
+
+        @if (result.oldTax < result.newTax) { <span class="best-badge">Best Option ✓</span>
+          }
+
+      </div>
+
+      <div class="result-card new" [class.highlight]="result.newTax < result.oldTax">
+
+        <h3>New Regime Tax</h3>
+        <p>₹ {{ animatedNewTax | number:'1.0-0' }}</p>
+
+        @if (result.newTax < result.oldTax) { <span class="best-badge">Best Option ✓</span>
+          }
+
+      </div>
+
+    </div>
+
+    @if (taxDifference > 0) {
+    <div class="savings-banner">
+      🎉 You Save ₹ {{ animatedDifference | number:'1.0-0' }}
+      under <strong>{{ betterRegime }}</strong>
+    </div>
+    }
+
+  </div>
+  }
+
+</div>

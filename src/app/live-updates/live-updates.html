@@ -1,0 +1,40 @@
+<div class="updates-header">
+  <div class="title-section">
+    <h2>Latest Updates</h2>
+  </div>
+
+  <a routerLink="/updates" class="view-all-btn">
+    View All →
+  </a>
+</div>
+<div class="carousel-container">
+
+  <button class="nav-btn left" (click)="prev()">‹</button>
+
+  <div class="carousel-viewport" #viewport>
+    <div class="carousel-track">
+
+      @for(item of updates; track item.id) {
+      <div class="update-card">
+
+        <span class="update-tag">
+          {{ item.type }}
+        </span>
+
+        <h4 class="update-title">
+          {{ item.name }}
+        </h4>
+
+        <div class="update-description" [innerHTML]="sanitize(item.description)">
+        </div>
+
+      </div>
+      }
+
+
+    </div>
+  </div>
+
+  <button class="nav-btn right" (click)="next()">›</button>
+
+</div>

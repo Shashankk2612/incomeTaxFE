@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+html, body {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Global clean font */
+html, body, h1, h2, h3, h4, h5, h6, p, a, span, li {
+  font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif !important;
+  letter-spacing: 0.2px;
+}
+
+/* Remove excessive bold */
+h1, h2, h3, h4 {
+  font-weight: 600 !important;
+}
+
+p, li, a {
+  font-weight: 400 !important;
+}
+
+/* Hero heading softer */
+#hero h2 {
+  font-weight: 600 !important;
+}
+
+/* Button text normal */
+#hero .btn-get-started {
+  font-weight: 500 !important;
+}
+
+/* ABOUT SECTION */
+#about {
+  padding: 80px 0;
+  background: #f9fbfc;
+}
+
+/* Title */
+#about h3 {
+  font-size: 1.9rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+  color: #222;
+}
+
+/* Paragraph */
+#about p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #555;
+}
+
+/* Image */
+#about img {
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease;
+}
+
+#about img:hover {
+  transform: scale(1.03);
+}
+
+/* List */
+#about ul {
+  margin-top: 20px;
+  padding-left: 0;
+}
+
+#about ul li {
+  list-style: none;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* Icons */
+#about .bi-check-circle {
+  color: #2ecc71;
+  font-size: 1.1rem;
+}
+
+/* Read more button */
+#about .read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  color: #2ecc71;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+#about .read-more:hover {
+  color: #27ae60;
+}

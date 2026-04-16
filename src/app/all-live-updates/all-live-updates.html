@@ -1,0 +1,65 @@
+<div class="updates-page">
+
+  <!-- Page Header -->
+<div class="page-header">
+
+  <span class="section-label">Official Updates</span>
+
+  <h1>
+    Tax Updates <span>& Editorial</span>
+  </h1>
+
+  <p>
+    Latest GST and Income Tax announcements, regulatory changes
+    and expert insights curated for professionals.
+  </p>
+
+  <div class="header-divider"></div>
+
+</div>
+
+  <div class="updates-grid">
+
+    <!-- GST Column -->
+    <div class="category-column">
+      <div class="category-header gst">
+        <h2>GST Updates</h2>
+      </div>
+
+      @for (item of gstUpdates; track item.id) {
+        <div class="update-card">
+
+          <h3>{{ item.name }}</h3>
+
+          <div class="update-description"
+               [innerHTML]="sanitize(item.description)">
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+    <!-- Income Tax Column -->
+    <div class="category-column">
+      <div class="category-header income">
+        <h2>Income Tax Updates</h2>
+      </div>
+
+      @for (item of incomeTaxUpdates; track item.id) {
+        <div class="update-card">
+
+          <h3>{{ item.name }}</h3>
+
+          <div class="update-description"
+               [innerHTML]="sanitize(item.description)">
+          </div>
+
+        </div>
+      }
+
+    </div>
+
+  </div>
+
+</div>

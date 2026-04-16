@@ -1,0 +1,80 @@
+<div class="editor-wrapper">
+
+    <div class="toolbar tool-box">
+
+        <button (click)="exec('undo')">↺</button>
+        <button (click)="exec('redo')">↻</button>
+
+        <button (click)="exec('bold')" class="fmt"><b>B</b></button>
+        <button (click)="exec('italic')" class="fmt"><i>I</i></button>
+        <button (click)="exec('underline')" class="fmt"><u>U</u></button>
+
+        <select (change)="onHeadingChange($event)">
+            <option value="">Normal</option>
+            <option value="1">H1</option>
+            <option value="2">H2</option>
+            <option value="3">H3</option>
+        </select>
+
+        <select (change)="onFontSizeChange($event)">
+            <option value="3">Small</option>
+            <option value="4" selected>Normal</option>
+            <option value="5">Large</option>
+        </select>
+
+        <button (click)="exec('insertUnorderedList')">•</button>
+        <button (click)="exec('insertOrderedList')">1.</button>
+
+        <div class="popup-wrap">
+            <button class="color-btn" (click)="showColor = !showColor">
+                A <span class="bar" [style.background]="currentColor"></span>
+            </button>
+
+            @if(showColor){
+            <div class="popup-box color-box">
+                <input type="color" (input)="applyColor($event)" />
+            </div>}
+        </div>
+
+        <!-- HIGHLIGHT -->
+        <div class="popup-wrap">
+            <button class="hl-btn" (click)="showHighlight = !showHighlight">
+                A <span class="bar" [style.background]="currentHighlight"></span>
+            </button>
+
+            @if(showHighlight){
+            <div class="popup-box color-box">
+                <input type="color" (input)="applyHighlight($event)" />
+            </div>}
+        </div>
+
+        <button (click)="setAlign('justifyLeft')">⬅</button>
+        <button (click)="setAlign('justifyCenter')">⬌</button>
+        <button (click)="setAlign('justifyRight')">➡</button>
+
+        <div class="popup-wrap">
+            <button (click)="openLink()">🔗</button>
+            @if(showLink){
+            <div class="popup-box link-box">
+                <input [(ngModel)]="linkUrl" placeholder="https://..." />
+                <button (click)="applyLink()">Insert</button>
+            </div>}
+        </div>
+
+        <div class="popup-wrap">
+            <button (click)="showEmoji=!showEmoji">😊</button>
+            @if(showEmoji){
+            <div class="popup-box emoji">
+                <span (click)="insertEmoji('😀')">😀</span>
+                <span (click)="insertEmoji('🔥')">🔥</span>
+                <span (click)="insertEmoji('🎉')">🎉</span>
+                <span (click)="insertEmoji('💡')">💡</span>
+            </div>}
+        </div>
+
+    </div>
+
+    <div #editor class="editor-area" contenteditable="true" (input)="onInput()">
+    </div>
+
+</div>

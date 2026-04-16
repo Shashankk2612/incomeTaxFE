@@ -1,0 +1,54 @@
+<div class="latest-layout">
+
+    <!-- LEFT SIDE -->
+    <div class="editor-panel">
+        <form [formGroup]="form">
+            <!-- Name Field -->
+            <div class="name-wrapper">
+                @if(!nameFocused && !f['name'].value){
+                <div class="fade-box" (click)="nameFocused=true">
+                    <span>Click to add title...</span>
+                </div>
+                } @else {
+
+                <div class="title-row-left">
+                    <input type="text" class="name-input" formControlName="name"
+                        (blur)="nameFocused = !!f['name'].value" placeholder="Enter update title" />
+
+                    <!-- NEW DROPDOWN -->
+                    <select formControlName="type" class="styled-dropdown">
+                        <option value="" disabled selected>Select Type</option>
+                        <option value="GST">GST</option>
+                        <option value="Income Tax">Income Tax</option>
+                    </select>
+                </div>
+
+                }
+            </div>
+
+            <!-- Description -->
+            <div class="desc-box">
+                <app-text-editor [(value)]="description" (valueChange)="descriptionData($event)"></app-text-editor>
+            </div>
+
+            <!-- Save Button -->
+            <div class="save-wrap">
+                <button class="btn-save" (click)="!currentId ? save(): update()" [disabled]="form.invalid">
+                    Save Update
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+    <!-- RIGHT SIDE PREVIEW -->
+    <div class="preview-panel">
+        <h4>Live Preview</h4>
+
+        <div class="preview-card">
+            <h2>{{ f['name'].value || 'Your title will appear here' }}</h2>
+            <div class="preview-body" [innerHTML]="sanitize(description) || '<p>Description preview...</p>'"></div>
+        </div>
+    </div>
+
+</div>

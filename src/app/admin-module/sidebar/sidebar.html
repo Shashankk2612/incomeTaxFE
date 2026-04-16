@@ -1,0 +1,16 @@
+<div class="sidebar">
+    <div class="sidebar-header">
+        <h2 class="admin-title">Tax Configurations</h2>
+    </div>
+    <ul class="sidebar-menu">
+        @for(item of menuItems; track item.name) {
+        <li>
+            <a [routerLink]="item.route" routerLinkActive="active">
+                <span class="icon" [innerHTML]="item.icon"></span>
+                <span class="title">{{item.name}}</span>
+            </a>
+        </li>
+        }
+
+    </ul>
+</div>
